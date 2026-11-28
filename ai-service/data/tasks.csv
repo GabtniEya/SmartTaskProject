@@ -1,0 +1,62 @@
+
+text,priority
+"Corriger un bug critique avant demain",high
+"Terminer le projet urgent aujourd'hui",high
+"Préparer la livraison avant la deadline",high
+"Réviser pour l'examen de demain",high
+"Résoudre immédiatement le problème production",high
+"Envoyer le rapport urgent au responsable",high
+"Fix the critical production bug",high
+"Submit the project before the deadline",high
+"Complete the urgent task today",high
+"Prepare for tomorrow's exam",high
+"Resolve the blocking issue immediately",high
+"Deploy the critical security fix",high
+"Finish the assignment due today",high
+"Correct the important bug before release",high
+"Prepare the urgent client presentation",high
+"Fix the application crash as soon as possible",high
+"Complete the final delivery tomorrow",high
+"Handle the production incident immediately",high
+"Resolve the critical database error",high
+"Submit the report before the deadline",high
+"Préparer la présentation du projet",medium
+"Lire la documentation technique",medium
+"Organiser les fichiers du projet",medium
+"Mettre à jour le profil utilisateur",medium
+"Préparer le compte rendu de réunion",medium
+"Créer une nouvelle maquette",medium
+"Review the application code",medium
+"Write the project documentation",medium
+"Prepare the weekly meeting",medium
+"Update the user profile",medium
+"Organize the project folders",medium
+"Test the registration form",medium
+"Improve the dashboard layout",medium
+"Review the database structure",medium
+"Prepare the monthly report",medium
+"Update the application settings",medium
+"Create a project presentation",medium
+"Check the API responses",medium
+"Document the backend architecture",medium
+"Plan the next development sprint",medium
+"Ranger les anciennes notes",low
+"Lire un article plus tard",low
+"Améliorer éventuellement la décoration",low
+"Nettoyer les anciens fichiers inutilisés",low
+"Organiser mes notes personnelles un jour",low
+"Read an optional article later",low
+"Organize old personal notes someday",low
+"Clean up unused files whenever possible",low
+"Watch a tutorial when I have time",low
+"Update an optional personal list",low
+"Ranger les photos anciennes",low
+"Lire un livre pendant les vacances",low
+"Essayer une nouvelle application un jour",low
+"Supprimer les anciens brouillons facultatifs",low
+"Organize old documents later",low
+"Read an optional blog post",low
+"Try a new productivity tool someday",low
+"Clean my personal desktop later",low
+"Explore optional design ideas",low
+"Archive old personal documents whenever possible",low
