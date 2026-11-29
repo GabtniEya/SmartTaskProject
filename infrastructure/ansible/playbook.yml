@@ -1,10 +1,9 @@
 
-
-
 ---
 - name: Configure DevOps VM
   hosts: devops_servers
   become: true
+
   tasks:
     - name: Update apt cache
       apt:
@@ -78,9 +77,12 @@
         name: jenkins
         state: started
         enabled: true
+
+
 - name: Configure Application VM
   hosts: application_servers
   become: true
+
   tasks:
     - name: Ensure Docker is installed
       apt:
@@ -97,9 +99,11 @@
         state: started
         enabled: true
 
+
 - name: Configure Monitoring VM
   hosts: monitoring_servers
   become: true
+
   tasks:
     - name: Ensure Nagios and NRPE plugin are installed
       apt:
