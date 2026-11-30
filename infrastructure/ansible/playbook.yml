@@ -1,0 +1,126 @@
+
+---
+- name: Configure DevOps VM
+  hosts: devops_servers
+  become: true
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: true
+
+    - name: Install required packages
+      apt:
+        name:
+          - git
+          - ansible
+          - fontconfig
+          - wget
+          - gpg
+          - apt-transport-https
+        state: present
+
+    - name: Download Adoptium signing key
+      get_url:
+        url: https://packages.adoptium.net/artifactory/api/gpg/key/public
+        dest: /tmp/adoptium.asc
+
+    - name: Install Adoptium signing key
+      command: gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/adoptium.gpg /tmp/adoptium.asc
+      args:
+        creates: /etc/apt/trusted.gpg.d/adoptium.gpg
+
+    - name: Add Adoptium repository
+      apt_repository:
+        repo: "deb https://packages.adoptium.net/artifactory/deb {{ ansible_distribution_release }} main"
+        state: present
+        filename: adoptium
+
+    - name: Update apt cache
+      apt:
+        update_cache: true
+
+    - name: Install Java 21
+      apt:
+        name: temurin-21-jdk
+        state: present
+
+    - name: Create keyrings directory
+      file:
+        path: /usr/share/keyrings
+        state: directory
+        mode: '0755'
+
+    - name: Download Jenkins signing key
+      get_url:
+        url: https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+        dest: /usr/share/keyrings/jenkins-keyring.asc
+        mode: '0644'
+
+    - name: Add Jenkins repository
+      apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/"
+        state: present
+        filename: jenkins
+
+    - name: Update apt cache after adding Jenkins repository
+      apt:
+        update_cache: true
+
+    - name: Install Jenkins
+      apt:
+        name: jenkins
+        state: present
+
+    - name: Ensure Jenkins is running
+      service:
+        name: jenkins
+        state: started
+        enabled: true
+
+
+- name: Configure Application VM
+  hosts: application_servers
+  become: true
+
+  tasks:
+    - name: Ensure Docker is installed
+      apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+          - git
+        state: present
+        update_cache: true
+
+    - name: Ensure Docker is running
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+
+- name: Configure Monitoring VM
+  hosts: monitoring_servers
+  become: true
+
+  tasks:
+    - name: Ensure Nagios and NRPE plugin are installed
+      apt:
+        name:
+          - nagios4
+          - nagios-nrpe-plugin
+        state: present
+        update_cache: true
+
+    - name: Ensure Nagios is running
+      service:
+        name: nagios4
+        state: started
+        enabled: true
+
+    - name: Ensure Apache is running
+      service:
+        name: apache2
+        state: started
+        enabled: true
